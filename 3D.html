@@ -19,6 +19,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR
 button,input{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- PowerPoint 추가 기능(3D Room Viewer)용: 일반 브라우저에서는 영향 없음 -->
+<script>window.__hist = { p: history.pushState, r: history.replaceState };</script>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script>
+  // office.js가 history API를 지우는 문제 복구 (실 전환 시 주소 갱신 유지)
+  if (!history.pushState && window.__hist.p) { history.pushState = window.__hist.p; history.replaceState = window.__hist.r; }
+  if (window.Office) Office.onReady(function () {});
+</script>
 </head>
 <body>
 <style>
